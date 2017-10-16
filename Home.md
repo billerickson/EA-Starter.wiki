@@ -5,6 +5,8 @@ Theme Name: [~theme_name~]
 
 --
 
+# Development Notes
+
 [~site_name~] uses git for version control ([see repo](https://github.com/billerickson/[~repo_name~])). Version control allows us to track codebase history, maintain parallel tracks of development, and collaborate without stomping out each other's changes.
 
 We use the feature branches for active development, and the `master` branch for releases.
