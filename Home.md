@@ -18,8 +18,9 @@ We use the feature branches for active development, and the `master` branch for 
   - [Code Compiling](#code-compiling)
   - [File Organization](#file-organization)
   - [Icon Font](#icon-font)
-- [Contribution Workflow](#contribution-workflow)
-- [Initial Setup](#initial-setup)
+- [Setup local development environment](#setup-local-development-environment)
+- [Small Change Workflow](#small-change-workflow)
+- [Feature Contribution Workflow](#feature-contribution-workflow)
 - [Pushing changes to WPEngine](#pushing-changes-to-wpengine)
 - [Pushing changes using DeployHQ](#pushing-changes-using-deployhq)
 
@@ -97,37 +98,39 @@ To add additional icons:
 7. Copy the contents of `/assets/icons/style.css`, and paste in `/assets/scss/partials/_icons.scss`. Change the relative URL to the font files from `fonts/` to `../icons/fonts/`. This should be relative to the FINAL css file (`/assets/css/main.css`), not the SCSS partial.
 8. Rebuild the site's stylesheet using your preferred tool (CodeKit, Prepos, grunt...).
 
-### Contribution Workflow
+### Setup local development environment
+1. Install WordPress locally. You can use [MAMP](https://codex.wordpress.org/Installing_WordPress_Locally_on_Your_Mac_With_MAMP), [Local](https://local.getflywheel.com/), or other tools. I also recommend you setup [wp cli](http://wp-cli.org/).
+2. In the WPEngine Site Settings, go to [Git Push](https://my.wpengine.com/installs/dupontpub/git_push) and add your SSH public key as a developer. This will allow you to push code changes to WPEngine ([more information](https://wpengine.com/git/))
+3. In the WPEngine Site Settings, go to [Backup Points](https://my.wpengine.com/installs/dupontpub/backup_points#production), select the most recent backup, and click "Download Zip". You could download a full backup (and skip the steps below for sourcing media from production), but I like doing a partial backup excluding media. Select "Partial Backup" and check everything but "Media Uploads". Set the email address to your own and you'll be emailed a zip file.
+4. Copy over the appropriate files to your local WP install (themes, plugins). Do not include the mu-plugins directory; that contains WPEngine specific code.
+5. Import the database locally, using phpMyAdmin, [direct SQL query](https://gist.github.com/billerickson/91897a0843e3b8395187c1215bd80afa), or Migrate DB Pro (pulling from production or staging).
+6. Update the URLs in the local database. Using wp cli: `wp search-replace $(wp option get siteurl) http://wp.dev/dupontpub`, where the last URL is your local site's URL. If you don't have wp cli, try [Search Replace DB](https://interconnectit.com/products/search-and-replace-for-wordpress-databases/). 
+7. Delete the theme `wp-content/themes/autofluence` and the plugin `wp-content/plugins/core-functionality`. 
+8. At the top level of the site, in terminal run 
+- `git init`
+- `git remote add origin git@github.com:billerickson/duPont-Registry.git`
+- `git pull origin master`
+This will pull down the version controlled theme and plugin.
+9. Add the staging and production remotes, for pushing updates:
+- `git remote add staging git@git.wpengine.com:staging/dupontpub.git`
+- `git remote add production git@git.wpengine.com:production/dupontpub.git'
+
+
+### Small Change Workflow
+1. Make sure you have an up-to-date copy of the repo locally (`git pull origin master`)
+2. Make your small change directly to the master branch
+3. Push to GitHub (`git push origin master`)
+4. Push to staging environment so others can review (`git push staging master`)
+5. Once approved, push to production environment (`git push production master`)
+
+### Feature Contribution Workflow
 1. Create an issue for your bug/feature if one doesn't already exist
-2. Create a branch from `master` with the name matching the issue number (ex: `issue/101` branch)
+2. Create a branch from `master` with the name matching the issue number. For instance, for issue #30 we would run `git branch issue/30`. Then checkout the branch: `git checkout issue/30`
 3. Make your code changes to this branch
 4. Submit a pull request describing the change and citing the original issue number.
-5. If any changes are needed to your patch, make them to your branch and push up (`origin`). They will automatically appear in the pull request
-6. Once the pull request is approved, the code will be merged into `master`. You may safely delete your branch
+5. If any changes are needed to your patch, make them to your branch and push up (`git push origin issue/30`). They will automatically appear in the pull request
+6. Once the pull request is approved, the code will be merged into `master`. You may safely delete your branch.
 
-### Initial Setup
-
-In your local environment, create a WordPress installation. Navigate to wp-content in terminal, then run:
-```
-git init
-git remote add origin git@github.com:billerickson/[~repo_name~].git
-git pull origin master
-```
-
-Make sure you're on the `master` branch. You can check like this: `git status`
-
-We're going to make a new branch of `master`. If your issue is #101, type the following:
-```
-git branch issue/101
-git checkout issue/101
-```
-
-Make your code changes. When ready to push your commits to GitHub, type:
-```
-git push origin issue/101
-```
-
-Log into GitHub. You should see a notification at the top of the recently created branch. Click the button to "Compare & Create Pull Request" ([screenshot](https://cl.ly/2f1r1T2Z3Q3N)). Make sure to include the original ticket number in the title or description (ex: #101).
 
 ### Pushing changes to WPEngine
 
