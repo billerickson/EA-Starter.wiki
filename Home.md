@@ -66,6 +66,7 @@ The `scss` folder is described separately, below to improve readability. It is b
 ```
 |- assets/scss/
 |-- modules/              # Common modules
+|   |-- _grid.scss        # Grid framework (inspired by Bootstrap 3)
 |   |-- _helpers.scss     # Helper mixins
 |   ...
 |
@@ -78,7 +79,6 @@ The `scss` folder is described separately, below to improve readability. It is b
 |
 |-- vendor/                 # CSS or Sass from other projects
 |   |-- _include-media.scss
-|   |-- _bootstrap.scss     # Note that only some elements of bootstrap are included
 |   ...
 |
 |-- main.scss            # primary Sass file for frontend
