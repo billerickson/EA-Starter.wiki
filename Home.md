@@ -115,6 +115,10 @@ This will pull down the version controlled theme and plugin.
 - `git remote add staging git@git.wpengine.com:staging/[~wpe_name~].git`
 - `git remote add production git@git.wpengine.com:production/[~wpe_name~].git'
 
+**If sourcing media from production**
+1. Install [BE Media from Production](https://github.com/billerickson/be-media-from-production) in the `wp-content/mu-plugins` directory.
+2. Create a [local-settings.php](https://gist.github.com/billerickson/3e38da9b09afc91a0bb4f71961d22fb3) file in `wp-content/mu-plugins`. Update the URL to match the source of media (ex: live site URL).
+
 
 ### Small Change Workflow
 This approach can be used for small changes that need to go live immediately. 
