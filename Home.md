@@ -32,7 +32,7 @@ Any functionality that is theme-independent belongs in the Core Functionality pl
 We're using [Carbon Fields](https://carbonfields.net/docs/) for metaboxes. The `ea_cf()` helper function is used to access this data. See [custom-fields.php](https://github.com/billerickson/[~repo_name~]/blob/master/wp-content/plugins/core-functionality/inc/custom-fields.php) for metabox registration, and [custom-fields-helper.php](https://github.com/billerickson/[~repo_name~]/blob/master/wp-content/plugins/core-functionality/inc/custom-fields.php) for more information on the helper function.
 
 #### Theme
-Any theme dependencies on functionality plugins should be built with the use of `do_action()` or `apply_filters()`.
+Any theme dependencies on functionality plugins should be built with the use of `do_action()`, `apply_filters()`, or `function_exists()`.
 
 **In short**, changing to the default theme should not trigger errors on a site. Nor should disabling a functionality plugin - every piece of code should be decoupled and use standard WordPress paradigms (hooks) for interacting with one another.
 
@@ -92,7 +92,7 @@ To add additional icons:
 1. Create a free account at [IcoMoon](https://icomoon.io).
 2. Click "Manage Projects" ([screenshot](https://cl.ly/3y242K2j2243)), then click "New Project" at the bottom.
 3. Click "Import Icons" in top left, and upload the file found in `/assets/icons/selection.json`. This will load all the current icons.
-4. Click "Import Icons" and upload new icons. They should be a square, black and white SVG with no borders/outlines. If there's an issue with the file, IcoMoon will let you know. You can find icons at [The Noun Project](https://thenounproject.com/).
+4. Click "Import Icons" and upload new icons. They should be a square, black and white SVG with no borders/outlines. If there's an issue with the file, IcoMoon will let you know. You can find icons using the IcoMoon search field at top, or at [The Noun Project](https://thenounproject.com/).
 5. Once you've added your new icons, click "Generate Font" in bottom right corner, then click "Download". You'll get an `icomoon.zip` file.
 6. Unzip this file, and rename the resulting directory to `icons`. Replace the `/assets/icons` directory in the repo with your new icons directory.
 7. Copy the contents of `/assets/icons/style.css`, and paste in `/assets/scss/partials/_icons.scss`. Change the relative URL to the font files from `fonts/` to `../icons/fonts/`. This should be relative to the FINAL css file (`/assets/css/main.css`), not the SCSS partial.
