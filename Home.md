@@ -99,6 +99,8 @@ To add additional icons:
 8. Rebuild the site's stylesheet using your preferred tool (CodeKit, Prepos, grunt...).
 
 ### Setup local development environment
+This workflow assumes your site is hosted at WPEngine. If hosted elsewhere, use the same basic approach but download a copy of your website using whatever tools your host provides.
+
 1. Install WordPress locally. You can use [MAMP](https://codex.wordpress.org/Installing_WordPress_Locally_on_Your_Mac_With_MAMP), [Local](https://local.getflywheel.com/), or other tools. I also recommend you setup [wp cli](http://wp-cli.org/).
 2. In the WPEngine Site Settings, go to [Git Push](https://my.wpengine.com/installs/dupontpub/git_push) and add your SSH public key as a developer. This will allow you to push code changes to WPEngine ([more information](https://wpengine.com/git/))
 3. In the WPEngine Site Settings, go to [Backup Points](https://my.wpengine.com/installs/dupontpub/backup_points#production), select the most recent backup, and click "Download Zip". You could download a full backup (and skip the steps below for sourcing media from production), but I like doing a partial backup excluding media. Select "Partial Backup" and check everything but "Media Uploads". Set the email address to your own and you'll be emailed a zip file.
