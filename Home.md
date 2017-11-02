@@ -115,7 +115,7 @@ This workflow assumes your site is hosted at WPEngine. If hosted elsewhere, use 
 This will pull down the version controlled theme and plugin.
 9. Add the staging and production remotes, for pushing updates:
 - `git remote add staging git@git.wpengine.com:staging/[~wpe_name~].git`
-- `git remote add production git@git.wpengine.com:production/[~wpe_name~].git'
+- `git remote add production git@git.wpengine.com:production/[~wpe_name~].git`
 
 **If sourcing media from production**
 1. Install [BE Media from Production](https://github.com/billerickson/be-media-from-production) in the `wp-content/mu-plugins` directory.
