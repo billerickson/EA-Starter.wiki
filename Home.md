@@ -17,7 +17,6 @@ We use the feature branches for active development, and the `master` branch for 
   - [Theme](#theme)
   - [Code Compiling](#code-compiling)
   - [File Organization](#file-organization)
-  - [Icon Font](#icon-font)
 - [Setup local development environment](#setup-local-development-environment)
 - [Small Change Workflow](#small-change-workflow)
 - [Feature Contribution Workflow](#feature-contribution-workflow)
@@ -48,7 +47,7 @@ Project structure unity across projects improves engineering efficiency and main
 |- assets/
 |  |- images/ ____________________________ # Theme images
 |  |- fonts/ _____________________________ # Custom/hosted fonts
-|  |- icons/ _____________________________ # Icon font (see below)
+|  |- icons/ _____________________________ # SVG Icons
 |  |- js/
 |    |- src/ _____________________________ # Source JavaScript
 |    |- global-min.js ____________________ # Concatenated and Minified JavaScript
@@ -66,14 +65,12 @@ The `scss` folder is described separately, below to improve readability. It is b
 ```
 |- assets/scss/
 |-- modules/              # Common modules
-|   |-- _grid.scss        # Grid framework (inspired by Bootstrap 3)
 |   |-- _helpers.scss     # Helper mixins
 |   ...
 |
 |-- partials/             # Partials
 |   |-- _base.scss        # global project variables + import modules and vendors
 |   |-- _reset.scss       # Reset
-|   |-- _icons.scss       # Icons
 |   |-- _style-guide.scss # Main style guide for the site
 |   ...
 |
@@ -84,19 +81,6 @@ The `scss` folder is described separately, below to improve readability. It is b
 |-- main.scss            # primary Sass file for frontend
 |-- editor-style.scss    # styles that apply only to backend editor
 ```
-
-#### Icon Font
-A custom icon font has been created using [IcoMoon](https://icomoon.io). See the [demo page](https://[~wpe_name~].wpengine.com/wp-content/themes/[~theme_name~]/assets/icons/demo.html) showing all available icons. To use an icon, add the appropriate class to an item (ex: `<i class="icon-facebook"></i>`).
-
-To add additional icons:
-1. Create a free account at [IcoMoon](https://icomoon.io).
-2. Click "Manage Projects" ([screenshot](https://cl.ly/3y242K2j2243)), then click "New Project" at the bottom.
-3. Click "Import Icons" in top left, and upload the file found in `/assets/icons/selection.json`. This will load all the current icons.
-4. Click "Import Icons" and upload new icons. They should be a square, black and white SVG with no borders/outlines. If there's an issue with the file, IcoMoon will let you know. You can find icons using the IcoMoon search field at top, or at [The Noun Project](https://thenounproject.com/).
-5. Once you've added your new icons, click "Generate Font" in bottom right corner, then click "Download". You'll get an `icomoon.zip` file.
-6. Unzip this file, and rename the resulting directory to `icons`. Replace the `/assets/icons` directory in the repo with your new icons directory.
-7. Copy the contents of `/assets/icons/style.css`, and paste in `/assets/scss/partials/_icons.scss`. Change the relative URL to the font files from `fonts/` to `../icons/fonts/`. This should be relative to the FINAL css file (`/assets/css/main.css`), not the SCSS partial.
-8. Rebuild the site's stylesheet using your preferred tool (CodeKit, Prepos, grunt...).
 
 ### Setup local development environment
 This workflow assumes your site is hosted at WPEngine. If hosted elsewhere, use the same basic approach but download a copy of your website using whatever tools your host provides.
