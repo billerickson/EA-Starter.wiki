@@ -28,7 +28,7 @@ We use the feature branches for active development, and the `master` branch for 
 #### Core Functionality plugin
 Any functionality that is theme-independent belongs in the Core Functionality plugin. This includes registering custom post types, metaboxes, widgets... Anything a user would reasonably expect to still exist after changing themes. [More information.](http://www.billerickson.net/core-functionality-plugin/)
 
-We're using [Carbon Fields](https://carbonfields.net/docs/) for metaboxes. The `ea_cf()` helper function is used to access this data. See [custom-fields.php](https://github.com/billerickson/[~repo_name~]/blob/master/wp-content/plugins/core-functionality/inc/custom-fields.php) for metabox registration, and [custom-fields-helper.php](https://github.com/billerickson/[~repo_name~]/blob/master/wp-content/plugins/core-functionality/inc/custom-fields.php) for more information on the helper function.
+We're using [Advanced Custom Fields](advancedcustomfields.com) for metaboxes, and using the [Local JSON feature for version control](https://www.billerickson.net/acf-json-with-git/). Field editing is disabled in production, but can be enabled in your local / development / staging environment by adding `define( 'WP_LOCAL_DEV', true );` in wp-config.php
 
 #### Theme
 Any theme dependencies on functionality plugins should be built with the use of `do_action()`, `apply_filters()`, or `function_exists()`.
