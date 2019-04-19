@@ -1,6 +1,7 @@
 Site Name: [~site_name~]  
 Repo Name: [~repo_name~]  
 WPE Install Name: [~wpe_name~]  
+DeployHQ Name: [~deployhq_name~]
 Theme Name: [~theme_name~]
 
 --
@@ -17,11 +18,10 @@ We use the feature branches for active development, and the `master` branch for 
   - [Theme](#theme)
   - [Code Compiling](#code-compiling)
   - [File Organization](#file-organization)
-- [Setup local development environment](#setup-local-development-environment)
-- [Small Change Workflow](#small-change-workflow)
-- [Feature Contribution Workflow](#feature-contribution-workflow)
-- [Pushing changes to WPEngine](#pushing-changes-to-wpengine)
-- [Pushing changes using DeployHQ](#pushing-changes-using-deployhq)
+- [Pushing changes using DeployHQ](#pushing-changes-using-deployq)
+- [Pushing changes using WPEngine git push](#pushing-changes-using-wpengine-git-push)
+- [Small change workflow](#small-change-workflow)
+- [Feature contribution workflow](#feature-contribution-workflow) 
 
 ### Structure
 
@@ -82,37 +82,31 @@ The `scss` folder is described separately, below to improve readability. It is b
 |-- editor-style.scss    # styles that apply only to backend editor
 ```
 
-### Setup local development environment
-This workflow assumes your site is hosted at WPEngine. If hosted elsewhere, use the same basic approach but download a copy of your website using whatever tools your host provides.
+### Pushing changes using DeployHQ
 
-1. Install WordPress locally. You can use [MAMP](https://codex.wordpress.org/Installing_WordPress_Locally_on_Your_Mac_With_MAMP), [Local](https://local.getflywheel.com/), or other tools. I also recommend you setup [wp cli](http://wp-cli.org/).
-2. In the WPEngine Site Settings, go to [Git Push](https://my.wpengine.com/installs/dupontpub/git_push) and add your SSH public key as a developer. This will allow you to push code changes to WPEngine ([more information](https://wpengine.com/git/))
-3. In the WPEngine Site Settings, go to [Backup Points](https://my.wpengine.com/installs/dupontpub/backup_points#production), select the most recent backup, and click "Download Zip". You could download a full backup (and skip the steps below for sourcing media from production), but I like doing a partial backup excluding media. Select "Partial Backup" and check everything but "Media Uploads". Set the email address to your own and you'll be emailed a zip file.
-4. Copy over the appropriate files to your local WP install (themes, plugins). Do not include the mu-plugins directory; that contains WPEngine specific code.
-5. Import the database locally, using phpMyAdmin, [direct SQL query](https://gist.github.com/billerickson/91897a0843e3b8395187c1215bd80afa), or Migrate DB Pro (pulling from production or staging).
-6. Update the URLs in the local database. Using wp cli: `wp search-replace $(wp option get siteurl) http://wp.dev/[~wpe_name~]`, where the last URL is your local site's URL. If you don't have wp cli, try [Search Replace DB](https://interconnectit.com/products/search-and-replace-for-wordpress-databases/). 
-7. Delete the theme `wp-content/themes/[~theme_name~]` and the plugin `wp-content/plugins/core-functionality`. 
-8. At the top level of the site, in terminal run 
-- `git init`
-- `git remote add origin git@github.com:billerickson/[~repo_name~].git`
-- `git pull origin master`
-This will pull down the version controlled theme and plugin.
-9. Add the staging and production remotes, for pushing updates:
-- `git remote add staging git@git.wpengine.com:staging/[~wpe_name~].git`
-- `git remote add production git@git.wpengine.com:production/[~wpe_name~].git`
+We are using DeployHQ for code deployment. You can access the project here: https://[~deployhq_name~].deployhq.com
 
-**If sourcing media from production**
-1. Install [BE Media from Production](https://github.com/billerickson/be-media-from-production) in the `wp-content/mu-plugins` directory.
-2. Create a [local-settings.php](https://gist.github.com/billerickson/3e38da9b09afc91a0bb4f71961d22fb3) file in `wp-content/mu-plugins`. Update the URL to match the source of media (ex: live site URL).
+We are currently using a free account and are limited to 10 deployments per day. 
 
+### Pushing changes using WPEngine git push
+
+We use [WPEngine's git push](https://wpengine.com/git/) feature for pushing changes. First, provide your public key to a site administrator, so they can [give you git push access](https://wpengine.com/support/set-git-push-user-portal/). You should be able to access your keys at github.com/{your-username}.keys
+
+Then add the following remote:
+
+```
+git remote add production git@git.wpengine.com:production/[~wpe_name~].git
+```
+
+You can push code changes to production using: `git push production master`.  For feature branches that require review, it's recommended that you copy the production site to a development or staging environment ([more information](https://wpengine.com/support/development-workflow-best-practices/)), and push your changes there first. Once approved, these changes can be merged to master and pushed to production.
 
 ### Small Change Workflow
 This approach can be used for small changes that need to go live immediately. 
 1. Make sure you have an up-to-date copy of the repo locally (`git pull origin master`)
 2. Make your small change directly to the master branch
 3. Push to GitHub (`git push origin master`)
-4. Push to staging environment so others can review (`git push staging master`)
-5. Once approved, push to production environment (`git push production master`)
+4. Using DeployHQ, push the changes to the staging environment for review.
+5. Once approved, use DeployHQ to push the changes to production
 
 ### Feature Contribution Workflow
 For larger features that will take time to implement, require extensive review, and/or have multiple people working on it, it's highly recommended you make your code changes in a separate branch. Once approved, this branch can be merged into master.
@@ -122,26 +116,6 @@ For larger features that will take time to implement, require extensive review, 
 4. Make your code changes to this branch
 5. Submit a pull request describing the change and citing the original issue number.
 6. If any changes are needed to your patch, make them to your branch and push up (`git push origin issue/30`). They will automatically appear in the pull request
-7. Once the pull request is approved, the code will be merged into `master`. You may safely delete your branch.
+7. This branch can be deployed to staging for review.
+8. Once the pull request is approved, the code will be merged into `master`. You may safely delete your branch.
 
-
-### Pushing changes to WPEngine
-
-We use [WPEngine's git push](https://wpengine.com/git/) feature for pushing changes. First, provide your public key to a site administrator, so they can [give you git push access](https://wpengine.com/support/set-git-push-user-portal/). Then add the following remotes:
-
-```
-git remote add production git@git.wpengine.com:production/[~wpe_name~].git
-git remote add staging git@git.wpengine.com:staging/[~wpe_name~].git
-```
-
-Once you've completed the Contribution Workflow above, you can push to production using: `git push production master`.  For feature branches that require review, it's recommended that you [Copy Live to Staging](https://wpengine.com/support/staging/), then push changes to staging: `git push staging issue/30`. Once approved, these changes can be merged to master and pushed to production.
-
-### Pushing changes using DeployHQ
-
-If WPEngine is no longer the host, or you are not comfortable with the command line, you can use [DeployHQ](https://www.deployhq.com/) instead. Set up a free account and configure two separate deployments: staging and production (or only one if using a host with no staging server). I recommend setting them to manual, not automatic, as the free account is limited to 10 deployments per day.
-
-1. Make changes to the site (either locally or using [GitHub visual editor](https://help.github.com/articles/editing-files-in-your-repository/)).
-2. If editing locally, push those changes to GitHub: `git push origin master`
-3. Log into DeployHQ and deploy those changes to staging.
-4. View the staging site and make sure everything works.
-5. Log into DeployHQ and deploy those changes to production.
