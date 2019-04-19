@@ -1,7 +1,7 @@
 Site Name: [~site_name~]  
 Repo Name: [~repo_name~]  
 WPE Install Name: [~wpe_name~]  
-DeployHQ Name: [~deployhq_name~]
+DeployHQ Name: [~deployhq_name~]  
 Theme Name: [~theme_name~]
 
 --
