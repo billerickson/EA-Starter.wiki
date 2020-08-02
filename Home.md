@@ -25,7 +25,7 @@ Any theme dependencies on functionality plugins should be built with the use of 
 **In short**, changing to the default theme should not trigger errors on a site. Nor should disabling a functionality plugin - every piece of code should be decoupled and use standard WordPress paradigms (hooks) for interacting with one another.
 
 ### Advanced Custom Fields
-We're using [Advanced Custom Fields](advancedcustomfields.com) for custom blocks, site options, and metaboxes. We are using the [Local JSON feature for version control](https://www.billerickson.net/acf-json-with-git/). Field editing is disabled in production, but can be enabled in your local / development / staging environment by adding `define( 'WP_LOCAL_DEV', true );` in wp-config.php
+We're using [Advanced Custom Fields](https://advancedcustomfields.com) for custom blocks, site options, and metaboxes. We are using the [Local JSON feature for version control](https://www.billerickson.net/acf-json-with-git/). Field editing is disabled in production, but can be enabled in your local / development / staging environment by adding `define( 'WP_LOCAL_DEV', true );` in wp-config.php
 
 ### WP Migrate DB Pro
 I recommend using [WP Migrate DB Pro](https://www.billerickson.net/go/wp-migrate-db-pro/) to pull a fresh copy of the production database, and push/pull databases to the staging environment. You can also use the Theme and Plugin Addon to pull down all the themes & plugins, which is useful when setting up your local dev environment.
